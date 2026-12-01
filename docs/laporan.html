@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan UTP Kopilihku - Abdurrohman Arrozi</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #2a1a12; line-height: 1.6; font-size: 11pt; }
+  h1 { font-size: 22pt; color: #3b2314; margin: 0 0 4px; text-align: center; }
+  h2 { font-size: 15pt; color: #6f4e37; border-bottom: 2px solid #e3a15b; padding-bottom: 4px; margin-top: 26px; page-break-after: avoid; }
+  h3 { font-size: 12pt; color: #3b2314; margin-top: 18px; page-break-after: avoid; }
+  p, li { font-size: 10.5pt; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.8pt; page-break-inside: avoid; }
+  th { background: #f7efe5; color: #3b2314; text-align: left; }
+  th, td { border: 1px solid #e0d2c2; padding: 6px 8px; vertical-align: top; }
+  img { width: 100%; border-radius: 8px; border: 1px solid #e9ded1; display: block; }
+  hr { border: none; border-top: 1px solid #e9ded1; margin: 22px 0; }
+  code { background: #f7efe5; padding: 1px 4px; border-radius: 4px; font-size: 9.5pt; }
+  pre { background: #f7efe5; padding: 10px 12px; border-radius: 8px; overflow: hidden; }
+  pre code { background: none; padding: 0; }
+  blockquote { margin: 0; color: #6f4e37; }
+  table img { border: none; }
+  td { width: 33.33%; }
+  h1 + h2 { text-align: center; border: none; color: #6f4e37; margin-top: 0; }
+</style>
+</head>
+<body><h1>LAPORAN UJIAN TENGAH PRAKTIKUM</h1>
+<h2>APLIKASI MOBILE “KOPILIHKU” — COFFEE SHOP BERBASIS MOOD</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Nama</strong></td>
+<td>Abdurrohman Arrozi</td>
+</tr>
+<tr>
+<td><strong>NPM</strong></td>
+<td>065124066</td>
+</tr>
+<tr>
+<td><strong>Kelas</strong></td>
+<td>C</td>
+</tr>
+<tr>
+<td><strong>Mata Kuliah</strong></td>
+<td>Praktikum Mobile Programming</td>
+</tr>
+<tr>
+<td><strong>Tanggal</strong></td>
+<td>1 Desember 2026</td>
+</tr>
+<tr>
+<td><strong>Nama Aplikasi</strong></td>
+<td>Kopilihku</td>
+</tr>
+<tr>
+<td><strong>Tagline</strong></td>
+<td><em>Pilih kopimu, temukan suasana.</em></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>1. Pendahuluan</h2>
+<h3>1.1 Latar Belakang</h3>
+<p>Memilih menu kopi sering kali membingungkan karena banyaknya pilihan. Kopilihku menghadirkan pendekatan yang berbeda: pengguna memilih minuman berdasarkan <strong>suasana hati (mood)</strong> — misalnya sedang butuh fokus, ingin santai, atau mencari minuman segar. Aplikasi ini menggabungkan katalog menu dari REST API publik, penyimpanan lokal, dan alur pemesanan yang lengkap namun tetap sederhana.</p>
+<h3>1.2 Tujuan</h3>
+<ol>
+<li>Membangun aplikasi Flutter dengan minimal <strong>tiga halaman yang saling terhubung</strong>.</li>
+<li>Mengimplementasikan <strong>REST API publik</strong> beserta penanganan loading, error, dan retry.</li>
+<li>Mengimplementasikan <strong>penyimpanan lokal</strong> untuk sesi login, favorit, keranjang, dan riwayat pesanan.</li>
+<li>Menghasilkan antarmuka bertema coffee shop yang hangat, konsisten, dan mudah digunakan.</li>
+<li>Menyiapkan aplikasi agar dapat dipublikasikan pada repositori GitHub.</li>
+</ol>
+<h3>1.3 Batasan</h3>
+<ul>
+<li>Autentikasi bersifat <strong>simulasi lokal</strong>; password tidak disimpan.</li>
+<li>Harga, pembayaran, ongkir, dan status pesanan merupakan <strong>simulasi</strong>.</li>
+<li>Data menu berasal dari TheCocktailDB; aplikasi hanya menampilkan minuman non-alkohol.</li>
+</ul>
+<hr>
+<h2>2. Konsep dan Desain Aplikasi</h2>
+<h3>2.1 Konsep</h3>
+<p>Nama <strong>Kopilihku</strong> berasal dari gabungan “kopi” dan “pilihku”. Konsep utamanya adalah <strong>mood-based coffee picker</strong>: pengguna tidak hanya melihat daftar menu, tetapi dipandu memilih minuman yang sesuai dengan suasana hati.</p>
+<h3>2.2 Palet Warna</h3>
+<table>
+<thead>
+<tr>
+<th>Warna</th>
+<th>Kode</th>
+<th>Penggunaan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Espresso</td>
+<td><code>#3B2314</code></td>
+<td>Teks utama, elemen gelap</td>
+</tr>
+<tr>
+<td>Coffee</td>
+<td><code>#6F4E37</code></td>
+<td>Tombol utama, ikon</td>
+</tr>
+<tr>
+<td>Caramel</td>
+<td><code>#C47A3D</code></td>
+<td>Aksen, harga, highlight</td>
+</tr>
+<tr>
+<td>Gold</td>
+<td><code>#E3A15B</code></td>
+<td>Rating, aksen tema gelap</td>
+</tr>
+<tr>
+<td>Cream</td>
+<td><code>#F7EFE5</code></td>
+<td>Latar utama</td>
+</tr>
+<tr>
+<td>Milk</td>
+<td><code>#FFF9F2</code></td>
+<td>Kartu dan permukaan</td>
+</tr>
+</tbody></table>
+<p>Tipografi menggunakan <strong>Poppins</strong> melalui <code>google_fonts</code>. Aplikasi mendukung <strong>mode terang dan gelap</strong> yang tersimpan di perangkat.</p>
+<h3>2.3 Navigasi</h3>
+<p>Halaman utama menggunakan <strong>bottom navigation</strong> dengan empat tab:
+<strong>Home • Order (keranjang) • Favorites • Profile</strong>.</p>
+<p>Alur keseluruhan:</p>
+<pre><code>Splash → Welcome → Login/Register → Home
+Home → Detail Produk → Keranjang → Checkout → Pesanan Berhasil (QR) → Riwayat
+Home ↔ Favorites ↔ Profile
+Profile → Logout → Welcome
+</code></pre>
+<hr>
+<h2>3. Fitur dan Alur Aplikasi</h2>
+<h3>3.1 Daftar Fitur</h3>
+<ol>
+<li><strong>Splash &amp; Welcome</strong> — branding aplikasi dengan foto coffee shop.</li>
+<li><strong>Login / Register</strong> — validasi nama, email, password, dan konfirmasi password.</li>
+<li><strong>Home</strong> — sapaan waktu, pencarian, filter kategori, filter mood, Best Product.</li>
+<li><strong>Detail Produk</strong> — deskripsi, bahan, rating, ukuran, gula, es, catatan, jumlah.</li>
+<li><strong>Favorit</strong> — simpan/hapus menu dengan ikon hati.</li>
+<li><strong>Keranjang</strong> — ubah jumlah, hapus item, subtotal otomatis.</li>
+<li><strong>Checkout</strong> — data pemesan, pickup/delivery, cash/QRIS, validasi form.</li>
+<li><strong>Pesanan Berhasil</strong> — kode pesanan dan QR code.</li>
+<li><strong>Riwayat Pesanan</strong> — daftar dan detail pesanan.</li>
+<li><strong>Profil</strong> — statistik, mode gelap, tentang, reset data, logout.</li>
+<li><strong>Mode Offline</strong> — cache menu dan menu cadangan.</li>
+</ol>
+<h3>3.2 Alur Pemesanan</h3>
+<ol>
+<li>Pengguna memilih menu di Home atau melalui filter mood.</li>
+<li>Pengguna membuka detail, mengatur ukuran/gula/es/jumlah, lalu menambah ke keranjang.</li>
+<li>Keranjang menampilkan item, jumlah, dan subtotal.</li>
+<li>Checkout mengisi data pemesan dan memilih metode pengambilan serta pembayaran.</li>
+<li>Pesanan disimpan ke riwayat lokal, keranjang dikosongkan, dan halaman sukses menampilkan <strong>QR code</strong> berisi kode pesanan.</li>
+<li>Pengguna dapat membuka riwayat untuk melihat detail pesanan.</li>
+</ol>
+<h3>3.3 Tangkapan Layar</h3>
+<table>
+<thead>
+<tr>
+<th>Welcome</th>
+<th>Login / Register</th>
+<th>Home</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="screenshots/01-welcome.png" alt=""></td>
+<td><img src="screenshots/02-auth.png" alt=""></td>
+<td><img src="screenshots/03-home.png" alt=""></td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Detail Produk</th>
+<th>Keranjang</th>
+<th>Checkout</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="screenshots/05-product-detail.png" alt=""></td>
+<td><img src="screenshots/06-cart.png" alt=""></td>
+<td><img src="screenshots/07-checkout.png" alt=""></td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Pesanan Berhasil</th>
+<th>Riwayat Pesanan</th>
+<th>Favorit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="screenshots/08-order-success.png" alt=""></td>
+<td><img src="screenshots/09-order-history.png" alt=""></td>
+<td><img src="screenshots/11-favorites.png" alt=""></td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Home (Dark Mode)</th>
+<th>Profil (Dark Mode)</th>
+<th>Error &amp; Mode Offline</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="screenshots/04-home-dark.png" alt=""></td>
+<td><img src="screenshots/12-profile-dark.png" alt=""></td>
+<td><img src="screenshots/13-offline-error.png" alt=""></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>4. Arsitektur dan Implementasi Teknis</h2>
+<h3>4.1 Teknologi</h3>
+<table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Teknologi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Framework</td>
+<td>Flutter (Material 3)</td>
+</tr>
+<tr>
+<td>Bahasa</td>
+<td>Dart</td>
+</tr>
+<tr>
+<td>State management</td>
+<td>Provider</td>
+</tr>
+<tr>
+<td>HTTP client</td>
+<td><code>http</code></td>
+</tr>
+<tr>
+<td>Penyimpanan lokal</td>
+<td><code>shared_preferences</code></td>
+</tr>
+<tr>
+<td>Font</td>
+<td><code>google_fonts</code> (Poppins)</td>
+</tr>
+<tr>
+<td>Format angka &amp; tanggal</td>
+<td><code>intl</code></td>
+</tr>
+<tr>
+<td>QR code</td>
+<td><code>qr_flutter</code></td>
+</tr>
+</tbody></table>
+<h3>4.2 Struktur Folder</h3>
+<pre><code>lib/
+├── core/        # konstanta, tema, utilitas (harga, validasi, snackbar)
+├── models/      # Product, CartItem, Order, UserSession
+├── providers/   # Auth, Theme, Favorite, Cart, Order, Menu
+├── services/    # CoffeeApiService, LocalStorageService
+├── screens/     # auth, cart, checkout, favorites, home, order, product, profile
+├── widgets/     # komponen reusable
+├── app.dart
+└── main.dart
+</code></pre>
+<h3>4.3 Integrasi REST API</h3>
+<ul>
+<li><strong>Sumber:</strong> TheCocktailDB (<code>https://www.thecocktaildb.com/api/json/v1/1</code>).</li>
+<li><strong>Endpoint:</strong> <code>lookup.php?i={id}</code> untuk 10 menu kurasi (kopi, teh, cokelat) yang terbukti non-alkohol.</li>
+<li><strong>Pengolahan:</strong> nama, deskripsi (instruksi), gambar, dan bahan diambil dari respons JSON. Kategori, harga, rating, dan mood ditentukan secara deterministik di aplikasi.</li>
+<li><strong>Ketahanan:</strong> timeout 10 detik, penanganan kegagalan sebagian, penyimpanan cache, serta tombol <strong>Coba Lagi</strong> dan <strong>Gunakan Menu Offline</strong>.</li>
+<li><strong>Fallback:</strong> <code>assets/data/fallback_menu.json</code> berisi enam menu cadangan; gambar produk memakai aset lokal bila gambar jaringan gagal dimuat.</li>
+</ul>
+<p>Contoh pemetaan harga:</p>
+<pre><code class="language-dart">int basePriceFor(int id) =&gt; 18000 + (id % 8) * 2000;
+int unitPriceFor(int basePrice, String size) =&gt;
+    basePrice + switch (size) { &#39;M&#39; =&gt; 5000, &#39;L&#39; =&gt; 9000, _ =&gt; 0 };
+</code></pre>
+<h3>4.4 Penyimpanan Lokal</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>kopilihku_session</code></td>
+<td>Sesi login (username, email, waktu)</td>
+</tr>
+<tr>
+<td><code>kopilihku_favorites</code></td>
+<td>Daftar produk favorit</td>
+</tr>
+<tr>
+<td><code>kopilihku_cart</code></td>
+<td>Item keranjang beserta opsi</td>
+</tr>
+<tr>
+<td><code>kopilihku_orders</code></td>
+<td>Riwayat pesanan (maks. 30)</td>
+</tr>
+<tr>
+<td><code>kopilihku_menu_cache</code></td>
+<td>Cache menu + waktu simpan</td>
+</tr>
+<tr>
+<td><code>kopilihku_theme</code></td>
+<td>Preferensi tema</td>
+</tr>
+</tbody></table>
+<p>Seluruh data disimpan sebagai JSON melalui <code>LocalStorageService</code>, sehingga favorit, keranjang, dan riwayat tetap ada setelah aplikasi ditutup.</p>
+<h3>4.5 Keamanan</h3>
+<ul>
+<li>Password hanya digunakan untuk validasi form dan <strong>tidak disimpan</strong>.</li>
+<li>Sesi hanya menyimpan username dan email.</li>
+<li>Data sensitif tidak dikirim ke server mana pun.</li>
+</ul>
+<hr>
+<h2>5. Pengujian dan Hasil</h2>
+<h3>5.1 Pengujian Statis dan Unit</h3>
+<table>
+<thead>
+<tr>
+<th>Pengujian</th>
+<th>Perintah</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Analisis kode</td>
+<td><code>flutter analyze</code></td>
+<td><strong>No issues found</strong></td>
+</tr>
+<tr>
+<td>Unit test</td>
+<td><code>flutter test</code></td>
+<td><strong>2 tests passed</strong></td>
+</tr>
+<tr>
+<td>Build web</td>
+<td><code>flutter build web --release</code></td>
+<td><strong>Berhasil</strong></td>
+</tr>
+<tr>
+<td>Build Android</td>
+<td><code>flutter build apk --debug</code></td>
+<td>Belum dapat dijalankan (Android SDK tidak tersedia di lingkungan pengujian)</td>
+</tr>
+</tbody></table>
+<p>Unit test mencakup perhitungan harga deterministik, format Rupiah, dan serialisasi/deserialisasi model <code>Product</code>.</p>
+<h3>5.2 Pengujian Fungsional (Web)</h3>
+<table>
+<thead>
+<tr>
+<th>Skenario</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Register akun baru</td>
+<td>Berhasil, masuk ke Home</td>
+</tr>
+<tr>
+<td>Login dan sesi tersimpan</td>
+<td>Berhasil setelah reload</td>
+</tr>
+<tr>
+<td>Menu API dimuat</td>
+<td>Berhasil (10 menu)</td>
+</tr>
+<tr>
+<td>Pencarian &amp; filter kategori/mood</td>
+<td>Berfungsi</td>
+</tr>
+<tr>
+<td>Tambah ke keranjang &amp; ubah jumlah</td>
+<td>Berfungsi, badge keranjang diperbarui</td>
+</tr>
+<tr>
+<td>Checkout pickup + QRIS</td>
+<td>Berhasil membuat pesanan</td>
+</tr>
+<tr>
+<td>QR code pesanan</td>
+<td>Tampil sesuai kode pesanan</td>
+</tr>
+<tr>
+<td>Riwayat &amp; detail pesanan</td>
+<td>Tersimpan dan tampil</td>
+</tr>
+<tr>
+<td>Favorit</td>
+<td>Tersimpan setelah reload</td>
+</tr>
+<tr>
+<td>Mode gelap</td>
+<td>Berfungsi dan tersimpan</td>
+</tr>
+<tr>
+<td>Logout</td>
+<td>Kembali ke Welcome</td>
+</tr>
+<tr>
+<td>API diblokir</td>
+<td>Menampilkan error, retry, dan opsi menu offline</td>
+</tr>
+<tr>
+<td>Menu offline</td>
+<td>Menampilkan enam menu cadangan dengan gambar lokal</td>
+</tr>
+</tbody></table>
+<h3>5.3 Catatan Pengujian</h3>
+<p>Pengujian antarmuka dilakukan pada build web melalui browser Chromium/Edge headless dengan ukuran viewport ponsel (492 × 752). Build Android belum diuji karena lingkungan tidak memiliki Android SDK/emulator. Tidak ada error kompilasi maupun exception pada alur utama.</p>
+<hr>
+<h2>6. Kesimpulan dan Saran</h2>
+<h3>6.1 Kesimpulan</h3>
+<p>Aplikasi <strong>Kopilihku</strong> berhasil dibangun dengan Flutter dan memenuhi kebutuhan UTP:</p>
+<ul>
+<li>Memiliki lebih dari tiga halaman yang saling terhubung.</li>
+<li>Menggunakan REST API publik dengan penanganan loading, error, retry, dan fallback offline.</li>
+<li>Menggunakan penyimpanan lokal untuk sesi, favorit, keranjang, riwayat, dan tema.</li>
+<li>Menghadirkan konsep yang unik (mood-based picker) dengan antarmuka coffee shop yang konsisten.</li>
+</ul>
+<h3>6.2 Saran Pengembangan</h3>
+<ol>
+<li>Menambahkan backend nyata dan autentikasi aman (misalnya token) bila aplikasi dikembangkan lebih lanjut.</li>
+<li>Menambahkan integrasi pembayaran dan pelacakan pesanan secara real-time.</li>
+<li>Menambahkan notifikasi status pesanan.</li>
+<li>Menambahkan pengujian widget/integration test yang lebih lengkap.</li>
+<li>Menyiapkan build Android (APK) dan iOS setelah SDK tersedia.</li>
+</ol>
+<hr>
+<h2>Lampiran — Cara Menjalankan</h2>
+<pre><code class="language-bash">flutter pub get
+flutter run          # menjalankan aplikasi
+flutter test         # menjalankan unit test
+flutter build web --release
+</code></pre>
+<p>Repositori: <code>https://github.com/&lt;username&gt;/&lt;nama-repo&gt;</code> (isi setelah publikasi).</p>
+<hr>
+<p><em>Laporan ini disusun untuk UTP Praktikum Mobile Programming — Abdurrohman Arrozi (065124066), Kelas C.</em></p>
+</body>
+</html>

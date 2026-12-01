@@ -1,0 +1,74 @@
+[
+  {
+    "id": 9001,
+    "name": "Kopi Susu Senja",
+    "description": "Espresso lembut dengan susu segar dan sedikit gula aren. Cocok untuk menemani sore yang tenang.",
+    "imageUrl": "",
+    "ingredients": ["Espresso", "Susu", "Gula aren"],
+    "category": "Cold",
+    "basePrice": 22000,
+    "rating": 4.8,
+    "moodTags": ["Santai", "Manis"],
+    "isBestSeller": true
+  },
+  {
+    "id": 9002,
+    "name": "Americano Hangat",
+    "description": "Espresso murni dengan air panas, aroma kuat dan rasa bersih untuk menemani fokusmu.",
+    "imageUrl": "",
+    "ingredients": ["Espresso", "Air panas"],
+    "category": "Hot",
+    "basePrice": 18000,
+    "rating": 4.7,
+    "moodTags": ["Fokus", "Hangat"],
+    "isBestSeller": true
+  },
+  {
+    "id": 9003,
+    "name": "Caramel Latte",
+    "description": "Perpaduan espresso, susu creamy, dan saus karamel yang manis lembut.",
+    "imageUrl": "",
+    "ingredients": ["Espresso", "Susu", "Karamel"],
+    "category": "Hot",
+    "basePrice": 26000,
+    "rating": 4.9,
+    "moodTags": ["Manis", "Hangat"],
+    "isBestSeller": true
+  },
+  {
+    "id": 9004,
+    "name": "Es Kopi Pandan",
+    "description": "Kopi dingin dengan sirup pandan wangi, segar dan ringan untuk siang yang panas.",
+    "imageUrl": "",
+    "ingredients": ["Espresso", "Susu", "Sirup pandan"],
+    "category": "Cold",
+    "basePrice": 24000,
+    "rating": 4.6,
+    "moodTags": ["Segar", "Manis"],
+    "isBestSeller": false
+  },
+  {
+    "id": 9005,
+    "name": "Cokelat Klasik",
+    "description": "Minuman cokelat hangat yang pekat dengan busa susu lembut di atasnya.",
+    "imageUrl": "",
+    "ingredients": ["Cokelat", "Susu", "Gula"],
+    "category": "Others",
+    "basePrice": 23000,
+    "rating": 4.7,
+    "moodTags": ["Manis", "Hangat"],
+    "isBestSeller": false
+  },
+  {
+    "id": 9006,
+    "name": "Matcha Creamy",
+    "description": "Matcha premium dengan susu creamy, rasa earthy yang menenangkan.",
+    "imageUrl": "",
+    "ingredients": ["Matcha", "Susu", "Gula"],
+    "category": "Others",
+    "basePrice": 25000,
+    "rating": 4.6,
+    "moodTags": ["Santai", "Manis"],
+    "isBestSeller": false
+  }
+]
