@@ -229,7 +229,7 @@ flutter test         # menjalankan unit test
 flutter build web --release
 ```
 
-Repositori: `https://github.com/<username>/<nama-repo>` (isi setelah publikasi).
+Repositori: `https://github.com/YuroZ999/CoffeShop_Kopilihku`
 
 ---
 
